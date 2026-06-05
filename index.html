@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Background Remover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZFiaVMJ1CmUJVuRgOkS7Fl0dI65A0M73tIg&s"
+    />
+  </head>
+  <body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="app-wrapper">
+      <div class="main-container">
+        <div class="header-section">
+          <div class="ai-badge">AI POWERED</div>
+          <h2>BG<span>ERASE</span></h2>
+          <p class="subtitle">
+            Next-generation background removal in one single click.
+          </p>
+        </div>
+
+        <div
+          class="drop-zone"
+          id="dropZone"
+          onclick="document.getElementById('imageInput').click()"
+        >
+          <div class="drop-zone-content">
+            <div class="icon-box">
+              <svg
+                class="upload-svg"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
+                />
+              </svg>
+            </div>
+            <p id="fileName">
+              Drag & drop your matrix here or
+              <span class="browse-text">browse</span>
+            </p>
+            <span class="file-hint">Supports: PNG, JPG, WEBP</span>
+          </div>
+          <input type="file" id="imageInput" accept="image/*" />
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-neon-primary" onclick="removeBackground()">
+            <span>Erase Background</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="btn-glass-cancel" onclick="resetAll()">Reset</button>
+        </div>
+
+        <div class="loader-wrapper" id="loaderWrapper">
+          <div class="cyber-spinner"></div>
+          <p class="loader-text">AI is processing pixels...</p>
+        </div>
+
+        <p id="status"></p>
+
+        <div id="outputContainer" class="hidden">
+          <div class="preview-card">
+            <div class="preview-badge">RESULT</div>
+            <div id="outputImage"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

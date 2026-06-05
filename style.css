@@ -1,0 +1,348 @@
+/* Next-Gen CSS Variables */
+:root {
+  --bg-dark: #090a0f;
+  --card-bg: rgba(17, 20, 32, 0.7);
+  --neon-blue: #00f2fe;
+  --neon-purple: #4facfe;
+  --text-white: #ffffff;
+  --text-muted: #8fa0dd;
+  --accent-glow: rgba(0, 242, 254, 0.15);
+  --border-glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  color: var(--text-white);
+  position: relative;
+}
+
+/* ব্যাকগ্রাউন্ড লিকুইড লাইট ইফেক্ট */
+.bg-glow-1 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(79, 70, 229, 0.15) 0%,
+    transparent 70%
+  );
+  top: -10%;
+  left: -10%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-glow-2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 242, 254, 0.1) 0%,
+    transparent 70%
+  );
+  bottom: -20%;
+  right: -10%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* মেইন ফ্রেম গ্লাস ড্যাশবোর্ড */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.main-container {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  padding: 40px;
+  border-radius: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+/* হেডার ডিজাইন */
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.ai-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  color: #000;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+h2 span {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.drop-zone {
+  border: 2px dashed rgba(0, 242, 254, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 24px;
+  padding: 40px 20px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  overflow: hidden;
+}
+
+.drop-zone:hover,
+.drop-zone.active {
+  border-color: var(--neon-blue);
+  background: rgba(0, 242, 254, 0.04);
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: scale(1.02);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon-box {
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--neon-blue);
+  transition: 0.3s;
+}
+
+.drop-zone:hover .icon-box {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+}
+
+.upload-svg {
+  width: 32px;
+  height: 32px;
+}
+
+#fileName {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.browse-text {
+  color: var(--neon-blue);
+  text-decoration: underline;
+}
+
+.file-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+#imageInput {
+  display: none;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: none;
+  outline: none;
+  position: relative;
+}
+
+.btn-neon-primary {
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  color: #050608;
+  overflow: hidden;
+}
+
+.btn-neon-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 242, 254, 0.3);
+}
+
+.btn-glass-cancel {
+  background: rgba(255, 255, 255, 0.03);
+  color: #ff4a4a;
+  border: 1px solid rgba(255, 74, 74, 0.2);
+}
+
+.btn-glass-cancel:hover {
+  background: rgba(255, 74, 74, 0.1);
+  border-color: #ff4a4a;
+  transform: translateY(-2px);
+}
+
+.loader-wrapper {
+  display: none;
+  margin: 30px 0 10px;
+  text-align: center;
+}
+
+.cyber-spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px;
+  border: 3px solid rgba(0, 242, 254, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--neon-blue);
+  border-bottom-color: var(--neon-purple);
+  animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader-text {
+  font-size: 13px;
+  color: var(--neon-blue);
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#status {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.text-success {
+  color: #10b981;
+}
+.text-error {
+  color: #ef4444;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#outputContainer {
+  margin-top: 30px;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.preview-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+
+  background-image:
+    linear-gradient(45deg, #141724 25%, transparent 25%),
+    linear-gradient(-45deg, #141724 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #141724 75%),
+    linear-gradient(-45deg, transparent 75%, #141724 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+
+.preview-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--border-glass);
+  color: var(--neon-blue);
+}
+
+#outputImage img {
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 15px auto 0;
+}
+
+.download-box {
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
